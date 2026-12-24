@@ -1,0 +1,42 @@
+<section class="bv-card">
+  <header class="bv-banner">
+    <div class="bv-id"><small>Оружие{{#if bv.owner}} · {{bv.owner}}{{/if}}</small><h2>{{bv.name}}</h2></div>
+    <button type="button" class="bv-stock" data-action="bvStock" title="Открыть штатный лист" aria-label="Штатный лист"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+  </header>
+  <div class="bv-scroller">
+    <div class="bv-preview">
+      <div class="bv-render">
+        {{#if bv.masks.length}}
+          <svg width="100%" height="100%" viewBox="0 0 800 500">
+            <defs><mask id="{{bv.maskId}}"><rect width="800" height="500" fill="white"/>
+            {{#each bv.masks}}<rect x="{{x}}" y="{{y}}" width="{{w}}" height="{{h}}" fill="black"/>{{/each}}</mask></defs>
+            <image href="{{bv.art}}" width="800" height="500" mask="url(#{{bv.maskId}})"/>
+          </svg>
+        {{else}}<img src="{{bv.art}}" alt="{{bv.name}}">{{/if}}
+        {{#each bv.layers}}
+          <img src="{{img}}" alt="{{name}}" data-bv-layer style="transform:translate({{x}}%,{{y}}%) rotate({{angle}}deg) scale({{scale}});transform-origin:{{pivotX}}% {{pivotY}}%"/>
+        {{/each}}
+      </div>
+      {{#if bv.size}}<span class="bv-size"><i class="fa-solid fa-table-cells-large"></i> {{bv.size}}</span>{{/if}}
+    </div>
+    <div class="bv-gun-stats">
+      <span>Урон<b>{{bv.damage}} CD</b></span><span>Дальность<b>{{bv.range}}</b></span>
+      <span>Темп<b>{{bv.rate}}</b></span><span>Износ<b>{{bv.tear}}</b></span>
+    </div>
+    {{#if bv.broken}}<p class="bv-warn">Оружие сломано</p>{{/if}}
+    <div class="bv-pair">
+      <span>Вес <b>{{bv.weight}}</b></span>
+      <span>Цена <b>{{bv.cost}}</b> крыш.</span>
+      {{#if bv.protected}}<span>Под защитой</span>{{/if}}{{#if bv.unique}}<span>Уникальная вещь</span>{{/if}}
+    </div>
+    {{#if bv.ammo}}<div class="bv-ammo"><span>{{bv.ammo}}</span>
+      {{#if bv.automatic}}<span>За выстрел · {{bv.ammoPerShot}}</span>{{/if}}</div>{{/if}}
+    <h3>Установлено <span>{{bv.installed.length}}</span></h3>
+    <div class="bv-mods">{{#each bv.installed}}<span>{{this}}</span>{{else}}<small>Нет отмеченных деталей</small>{{/each}}</div>
+    {{#if bv.missing}}<p class="bv-warn">Деталей без доступной карточки · {{bv.missing}}</p>{{/if}}
+  </div>
+  {{#if bv.hasActor}}<footer class="bv-buttons">
+    <button type="button" class="bv-fire" data-action="bvRoll" data-kind="attack" {{#if bv.disabled}}disabled{{/if}}><i class="fa-solid fa-crosshairs"></i>Атака</button>
+    <button type="button" data-action="bvRoll" data-kind="damage" {{#if bv.disabled}}disabled{{/if}}>Урон · {{bv.damage}} CD</button>
+  </footer>{{/if}}
+</section>

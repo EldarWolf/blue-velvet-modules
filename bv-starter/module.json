@@ -1,0 +1,50 @@
+{
+  "id": "bv-starter",
+  "title": "Blue Velvet · Стрельбище",
+  "description": "Учебный карабин и 12 патронов для проверки боя. Пример без материалов книги и данных кампании.",
+  "authors": [
+    {
+      "name": "EldarWolf",
+      "url": "https://github.com/EldarWolf"
+    }
+  ],
+  "url": "https://github.com/EldarWolf/blue-velvet-modules",
+  "version": "0.2.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "bugs": "https://github.com/EldarWolf/blue-velvet-modules/issues",
+  "readme": "https://github.com/EldarWolf/blue-velvet-modules#readme",
+  "changelog": "https://github.com/EldarWolf/blue-velvet-modules/releases/tag/v0.2.0",
+  "license": "NOTICE.md",
+  "manifest": "https://github.com/EldarWolf/blue-velvet-modules/releases/latest/download/bv-starter.json",
+  "download": "https://github.com/EldarWolf/blue-velvet-modules/releases/download/v0.2.0/bv-starter.zip",
+  "relationships": {
+    "systems": [
+      {
+        "id": "fallout-2d20-blue-velvet",
+        "type": "system",
+        "manifest": "https://github.com/EldarWolf/fallout-2d20-blue-velvet/releases/latest/download/system.json",
+        "compatibility": {
+          "minimum": "0.2.0"
+        }
+      }
+    ],
+    "requires": []
+  },
+  "packs": [
+    {
+      "name": "range",
+      "type": "Item",
+      "system": "fallout-2d20-blue-velvet",
+      "path": "packs/range",
+      "label": "Blue Velvet · Стрельбище",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "bv-sheets",
+  "title": "Blue Velvet · Листы",
+  "description": "Альтернативные листы героя, NPC и оружия. Броски через Fallout 2d20 Blue Velvet.",
+  "authors": [
+    {
+      "name": "EldarWolf",
+      "url": "https://github.com/EldarWolf"
+    }
+  ],
+  "url": "https://github.com/EldarWolf/blue-velvet-modules",
+  "version": "0.2.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "bugs": "https://github.com/EldarWolf/blue-velvet-modules/issues",
+  "readme": "https://github.com/EldarWolf/blue-velvet-modules#readme",
+  "changelog": "https://github.com/EldarWolf/blue-velvet-modules/releases/tag/v0.2.0",
+  "license": "NOTICE.md",
+  "manifest": "https://github.com/EldarWolf/blue-velvet-modules/releases/latest/download/bv-sheets.json",
+  "download": "https://github.com/EldarWolf/blue-velvet-modules/releases/download/v0.2.0/bv-sheets.zip",
+  "relationships": {
+    "systems": [
+      {
+        "id": "fallout-2d20-blue-velvet",
+        "type": "system",
+        "manifest": "https://github.com/EldarWolf/fallout-2d20-blue-velvet/releases/latest/download/system.json",
+        "compatibility": {
+          "minimum": "0.2.0"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "bv-core",
+        "type": "module",
+        "manifest": "https://github.com/EldarWolf/blue-velvet-modules/releases/latest/download/bv-core.json",
+        "compatibility": {
+          "minimum": "0.2.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "sheets.mjs"
+  ],
+  "styles": [
+    "sheets.css"
+  ]
+}

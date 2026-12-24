@@ -1,0 +1,29 @@
+[
+  {
+    "_id": "BvRangeTrainer01",
+    "name": "BV-01 · Учебный карабин",
+    "type": "weapon",
+    "img": "icons/svg/combat.svg",
+    "system": {
+      "description": "<p>Учебная модель для проверки атаки и расхода. Выдай персонажу также BV-P. Характеристики заданы для теста.</p>",
+      "ammo": "BV-P",
+      "weaponType": "smallGuns",
+      "ammoPerShot": 1,
+      "quantity": 1,
+      "fireRate": 2,
+      "range": "medium",
+      "weight": 3,
+      "damage": {"rating": 7, "damageType": {"physical": true}}
+    }
+  },
+  {
+    "_id": "BvRangeRounds001",
+    "name": "BV-P",
+    "type": "ammo",
+    "img": "icons/svg/target.svg",
+    "system": {
+      "description": "<p>12 учебных патронов к карабину BV-01. После одного выстрела и одного дополнительного кубика останется 10.</p>",
+      "quantity": 12
+    }
+  }
+]

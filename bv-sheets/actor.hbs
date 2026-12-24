@@ -1,0 +1,91 @@
+<section class="bv-card">
+  <header class="bv-banner">
+    <div class="bv-portrait">{{#if bv.art}}<img src="{{bv.art}}" alt="">{{else}}{{bv.initials}}{{/if}}</div>
+    <div class="bv-id"><small>{{bv.role}} · Уровень {{bv.level}}</small><h2>{{bv.name}}</h2></div>
+    <div class="bv-ap" title="Очки действий группы"><b>{{bv.groupAP}}</b><span>AP группы</span></div>
+    <button type="button" class="bv-stock" data-action="bvStock" title="Открыть штатный лист" aria-label="Штатный лист"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+  </header>
+  <div class="bv-vitals">
+  {{#each bv.tracks}}
+    <section class="bv-track">
+      <small><i class="fa-solid fa-{{icon}}"></i>{{name}}</small>
+      <div>
+        <button type="button" data-action="bvAdjust" data-field="{{field}}" data-before="{{value}}" data-delta="-1" aria-label="{{name}} минус один" {{#unless less}}disabled{{/unless}}>−</button>
+        <strong>{{value}}{{#if max}}<span> / {{max}}</span>{{/if}}</strong>
+        <button type="button" data-action="bvAdjust" data-field="{{field}}" data-before="{{value}}" data-delta="1" aria-label="{{name}} плюс один" {{#unless more}}disabled{{/unless}}>+</button>
+      </div>
+    </section>
+  {{/each}}
+  </div>
+  <div class="bv-meter" aria-hidden="true"><span style="width:{{bv.healthPercent}}%"></span></div>
+  <div class="bv-strip">
+    <span><i class="fa-solid fa-shield"></i>Защита <b>{{bv.defense}}</b></span>
+    <span><i class="fa-solid fa-bolt"></i>Инициатива <b>{{bv.initiative}}</b></span>
+    <span {{#if bv.overload}}class="bv-warn"{{/if}}><i class="fa-solid fa-weight-hanging"></i>Вес <b>{{bv.load}} / {{bv.capacity}}</b></span>
+    {{#unless bv.npc}}<span><i class="fa-solid fa-coins"></i>Крышки <b>{{bv.caps}}</b></span>{{/unless}}
+  </div>
+  <nav class="bv-tabs" aria-label="Разделы листа">
+    <button type="button" data-action="bvSection" data-section="main" aria-pressed="{{bv.main}}">Обзор</button>
+    <button type="button" data-action="bvSection" data-section="gear" aria-pressed="{{bv.gear}}">Снаряжение <b>{{bv.inventory.length}}</b></button>
+    <button type="button" data-action="bvSection" data-section="abilities" aria-pressed="{{bv.abilities}}">Способности <b>{{bv.perks.length}}</b></button>
+  </nav>
+  <div class="bv-scroller">
+  {{#if bv.main}}
+    <div class="bv-special">
+      {{#each bv.special}}<div title="{{name}}"><b>{{code}}</b><span>{{value}}</span></div>{{/each}}
+    </div>
+    <div class="bv-overview">
+      <section class="bv-weapons">
+        <h3>Оружие <span>{{bv.weapons.length}}</span></h3>
+        {{#each bv.weapons}}
+          <article class="bv-gun" data-item-id="{{id}}">
+            <button type="button" class="bv-gun-head" data-action="bvOpen" data-id="{{id}}" title="Карточка оружия">
+              <img src="{{img}}" alt=""/>
+              <span><b>{{name}}</b><small>{{#if broken}}Сломано{{else}}{{this.range}}{{/if}}{{#if ammo}} · {{ammo}}{{/if}}</small></span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <div class="bv-buttons">
+              <button type="button" class="bv-fire" data-action="bvRoll" data-id="{{id}}" data-kind="attack" {{#if disabled}}disabled{{/if}}><i class="fa-solid fa-crosshairs"></i>Атака</button>
+              <button type="button" data-action="bvRoll" data-id="{{id}}" data-kind="damage" {{#if disabled}}disabled{{/if}}>Урон · {{damage}} CD</button>
+            </div>
+          </article>
+        {{else}}<p class="bv-empty">Перетащи оружие из сборника на лист.</p>{{/each}}
+        {{#if bv.npc}}<p class="bv-note">Запас для добычи. Атаки NPC пока не расходуют боеприпасы.</p>{{/if}}
+        {{#unless bv.npc}}
+        <div class="bv-zones">
+          <h3>Сопротивления <span>По частям тела</span></h3>
+          <div class="bv-zone bv-zone-head"><span>Зона</span><span>Физ.</span><span>Энерг.</span><span>Рад.</span><span>Раны</span></div>
+          {{#each bv.zones}}
+            <div class="bv-zone"><span>{{name}}</span><span>{{physical}}</span><span>{{energy}}</span><span>{{rad}}</span><strong {{#if hits}}class="bv-warn"{{/if}}>{{hits}}</strong></div>
+          {{/each}}
+        </div>
+        {{/unless}}
+      </section>
+      <section class="bv-skills">
+        <h3>Навыки <span>Ранг / Цель</span></h3>
+        {{#each bv.skills}}
+          <button type="button" class="bv-skill" data-action="bvRoll" data-kind="skill" data-id="{{id}}" title="{{tooltip}}" {{#unless @root.bv.canRoll}}disabled{{/unless}}>
+            <span class="bv-key">{{attribute}}</span><span>{{name}} {{#if tag}}<i class="fa-solid fa-star" title="Основной навык"></i>{{/if}}</span>
+            <b>{{value}}</b><strong>{{target}}</strong>
+          </button>
+        {{else}}<p class="bv-empty">Нет навыков в листе.</p>{{/each}}
+      </section>
+    </div>
+  {{else if bv.gear}}
+    <h3>Снаряжение <span>Вес единицы / Количество</span></h3>
+    {{#each bv.inventory}}
+      <button type="button" class="bv-line" data-action="bvOpen" data-id="{{id}}">
+        <img src="{{img}}" alt=""/><span>{{name}}<small>{{kind}}{{#if equipped}} · Надето{{/if}}</small></span>
+        <span>{{weight}}</span><strong>× {{qty}}</strong>
+      </button>
+    {{else}}<p class="bv-empty">Снаряжения пока нет.</p>{{/each}}
+  {{else}}
+    <h3>Особенности, перки и состояния</h3>
+    {{#each bv.perks}}
+      <button type="button" class="bv-line" data-action="bvOpen" data-id="{{id}}">
+        <img src="{{img}}" alt=""/><span>{{name}}</span><i class="fa-solid fa-chevron-right"></i>
+      </button>
+    {{else}}<p class="bv-empty">У персонажа нет дополнительных записей.</p>{{/each}}
+  {{/if}}
+  </div>
+</section>

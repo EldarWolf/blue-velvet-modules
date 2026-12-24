@@ -1,0 +1,52 @@
+{
+  "id": "bv-catalog",
+  "title": "Blue Velvet · Каталог",
+  "description": "Интерфейс мастера для подключения локального редактора. Для сверки нужен личный экспорт bv-editor-preview.",
+  "authors": [
+    {
+      "name": "EldarWolf",
+      "url": "https://github.com/EldarWolf"
+    }
+  ],
+  "url": "https://github.com/EldarWolf/blue-velvet-modules",
+  "version": "0.2.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "bugs": "https://github.com/EldarWolf/blue-velvet-modules/issues",
+  "readme": "https://github.com/EldarWolf/blue-velvet-modules#readme",
+  "changelog": "https://github.com/EldarWolf/blue-velvet-modules/releases/tag/v0.2.0",
+  "license": "NOTICE.md",
+  "manifest": "https://github.com/EldarWolf/blue-velvet-modules/releases/latest/download/bv-catalog.json",
+  "download": "https://github.com/EldarWolf/blue-velvet-modules/releases/download/v0.2.0/bv-catalog.zip",
+  "relationships": {
+    "systems": [
+      {
+        "id": "fallout-2d20-blue-velvet",
+        "type": "system",
+        "manifest": "https://github.com/EldarWolf/fallout-2d20-blue-velvet/releases/latest/download/system.json",
+        "compatibility": {
+          "minimum": "0.2.0"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "bv-core",
+        "type": "module",
+        "manifest": "https://github.com/EldarWolf/blue-velvet-modules/releases/latest/download/bv-core.json",
+        "compatibility": {
+          "minimum": "0.2.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "catalog.mjs"
+  ],
+  "styles": [
+    "catalog.css"
+  ]
+}
